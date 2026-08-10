@@ -49,42 +49,35 @@ function App() {
       alert("Please select both a start and destination.");
       return;
     }
-
+  
     setLoading(true);
-
+  
     try {
-      const startCoordinates = `${start[1]},${start[0]}`;
-      const destinationCoordinates = `${destination[1]},${destination[0]}`;
-
-      const url =
-        `https://router.project-osrm.org/route/v1/driving/` +
-        `${startCoordinates};${destinationCoordinates}` +
-        `?overview=full&geometries=geojson`;
-
-      const response = await fetch(url);
-
+      const response = await fetch("http://127.0.0.1:8000/route", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          start_lat: start[0],
+          start_lng: start[1],
+          destination_lat: destination[0],
+          destination_lng: destination[1],
+        }),
+      });
+  
       if (!response.ok) {
-        throw new Error("Routing request failed.");
+        throw new Error("Backend request failed.");
       }
-
+  
       const data = await response.json();
-
-      if (data.code !== "Ok") {
-        throw new Error("No route found.");
-      }
-
-      const routeData = data.routes[0];
-
-      const routeCoordinates = routeData.geometry.coordinates.map(
-        ([longitude, latitude]) => [latitude, longitude]
-      );
-
-      setRoute(routeCoordinates);
-      setDistance(routeData.distance / 1000);
-      setDuration(routeData.duration / 60);
+  
+      console.log("Backend response:", data);
+  
+      alert(data.message);
     } catch (error) {
       console.error(error);
-      alert("Could not find a route.");
+      alert("Could not connect to SmartRoute backend.");
     } finally {
       setLoading(false);
     }
