@@ -72,12 +72,19 @@ function App() {
   
       const data = await response.json();
   
-      console.log("Backend response:", data);
+      if (!data.success) {
+        throw new Error(data.message || "Could not find route.");
+      }
   
-      alert(data.message);
+      console.log("Backend route response:", data);
+  
+      setRoute(data.route);
+      setDistance(data.distance_km);
+      setDuration(data.duration_minutes);
+  
     } catch (error) {
       console.error(error);
-      alert("Could not connect to SmartRoute backend.");
+      alert("Could not find a route.");
     } finally {
       setLoading(false);
     }
