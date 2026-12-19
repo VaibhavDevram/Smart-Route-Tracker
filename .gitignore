@@ -1,7 +1,16 @@
 ﻿node_modules/
 **/node_modules/
+dist/
 build/
 **/build/
+venv/
+**/venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+.env
 .gradle/
 *.apk
 .DS_Store
