@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: smart-route-tracker-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:///./smartroute.db
+      - key: CORS_ORIGINS
+        value: "*"
