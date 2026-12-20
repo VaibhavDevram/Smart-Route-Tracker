@@ -1,5 +1,8 @@
 # SmartRoute — Intelligent Route Optimisation & Traffic Prediction Platform
 
+**Live Demo:** https://smart-route-tracker-vd.netlify.app/  
+**API Docs (FastAPI):** https://smart-route-tracker-api.onrender.com/docs
+
 SmartRoute is a full-stack intelligent navigation platform focused on **Pune & Pimpri-Chinchwad (PCMC), Maharashtra, India**, built primarily with a **Python (FastAPI, NetworkX, Scikit-learn, SQLAlchemy)** backend and a **React + Vite + Leaflet** frontend.
 
 ## Key Features
