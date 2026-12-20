@@ -1,8 +1,8 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api",
-  timeout: 20000,
+  baseURL: import.meta.env.VITE_API_URL || "https://smart-route-tracker-api.onrender.com/api",
+  timeout: 30000,
 });
 
 export const fetchHealth = () => api.get("/health").then((r) => r.data);
