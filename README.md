@@ -1,5 +1,9 @@
 # SmartRoute — Intelligent Route Optimisation & Traffic Prediction Platform
 
+
+
+![Smart Route Tracker Preview](https://raw.githubusercontent.com/VaibhavDevram/VaibhavDevram.github.io/main/assets/smart-route.jpg)
+
 **Live Demo:** https://smart-route-tracker-vd.netlify.app/  
 **API Docs (FastAPI):** https://smart-route-tracker-api.onrender.com/docs
 
